@@ -160,6 +160,11 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);font-family:var(--f
   .contact{grid-template-columns:1fr}
   .navlinks{gap:14px}
 }
+  .video-thumb{position:relative;display:block;margin:4px 0 14px;border-radius:8px;overflow:hidden;aspect-ratio:16/9;background:#000}
+  .video-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+  .video-thumb:hover img{transform:scale(1.03)}
+  .video-thumb .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.65);display:grid;place-items:center}
+  .video-thumb .play::after{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
 </style>
 </head>
 <body>
@@ -250,13 +255,17 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);font-family:var(--f
         <article class="card">
           <div class="top"><h3>NYC Public Workforce Analysis</h3><span class="fig">6.7M+ rows</span></div>
           <p>Ten years of NYC payroll data across 170+ agencies, turned into salary projections.</p>
+          <a class="video-thumb" href="https://www.youtube.com/watch?v=_ouaT10W0UA&amp;t=57s" target="_blank" rel="noopener" aria-label="Watch the talk on YouTube">
+            <img src="https://img.youtube.com/vi/_ouaT10W0UA/hqdefault.jpg" alt="Inside NYC's Paycheck talk at the CUNY SPS Student Leadership Conference" loading="lazy">
+            <span class="play"></span>
+          </a>
           <ul class="pts">
             <li>Cleaned and validated the data; built KPIs for YoY growth, tenure and overtime pay</li>
             <li>Regression models with confidence intervals, deployed as a Streamlit dashboard</li>
             <li>Presented at the CUNY SPS Student Leadership Program</li>
           </ul>
           <ul class="tags"><li>Python</li><li>Pandas</li><li>Scikit-learn</li><li>Streamlit</li></ul>
-          <div class="links"><a href="https://github.com/mehreengillani/NYC_payroll_2015_2024" target="_blank" rel="noopener">GitHub →</a></div>
+          <div class="links"><a href="https://github.com/mehreengillani/NYC_payroll_2015_2024" target="_blank" rel="noopener">GitHub →</a> <a href="https://www.youtube.com/watch?v=_ouaT10W0UA&amp;t=57s" target="_blank" rel="noopener">Watch talk →</a></div>
         </article>
         <article class="card">
           <div class="top"><h3>Laptop Recommender System</h3><span class="fig">2 retailers</span></div>
