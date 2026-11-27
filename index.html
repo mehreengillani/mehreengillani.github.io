@@ -165,6 +165,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);font-family:var(--f
   .video-thumb:hover img{transform:scale(1.03)}
   .video-thumb .play{position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.65);display:grid;place-items:center}
   .video-thumb .play::after{content:"";margin-left:4px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #fff}
+  .video-thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -302,10 +303,19 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);font-family:var(--f
           <div class="links"><a href="https://rpubs.com/Mehreen/1368772" target="_blank" rel="noopener">Report →</a></div>
         </article>
         <article class="card">
-          <div class="top"><h3>Netflix Content Analysis</h3><span class="fig">Kaggle</span></div>
+          <div class="top"><h3>Netflix Content Analysis</h3><span class="fig">Group project</span></div>
           <p>Exploratory analysis showing that subscriber engagement doesn't track price differences, and that budget has no direct link to critical acclaim.</p>
-          <ul class="tags"><li>R</li><li>MySQL</li><li>ggplot2</li><li>Data cleaning</li></ul>
-          <div class="links"><a href="https://github.com/mehreengillani/DATA607_project3" target="_blank" rel="noopener">GitHub →</a></div>
+          <a class="video-thumb loom-embed" href="https://www.loom.com/share/03fef44779aa44688b28c168f5ec73c0" data-embed="https://www.loom.com/embed/03fef44779aa44688b28c168f5ec73c0?autoplay=1" target="_blank" rel="noopener" aria-label="Play the Netflix Content Analysis presentation">
+            <img src="netflix-presentation.webp" alt="Netflix Content Analysis presentation: task division across data cleaning, transformation, analysis and visualization" loading="lazy">
+            <span class="play"></span>
+          </a>
+          <ul class="pts">
+            <li>Three-person group project using four tables from a 210K-record synthetic Netflix dataset</li>
+            <li>Led data cleaning; shared the visualization work</li>
+            <li>15-minute recorded presentation of the findings</li>
+          </ul>
+          <ul class="tags"><li>R</li><li>MySQL</li><li>ggplot2</li><li>Data cleaning</li><li>Teamwork</li></ul>
+          <div class="links"><a href="https://github.com/mehreengillani/DATA607_project3" target="_blank" rel="noopener">GitHub →</a> <a href="https://www.loom.com/share/03fef44779aa44688b28c168f5ec73c0" target="_blank" rel="noopener">Watch presentation →</a></div>
         </article>
         <article class="card">
           <div class="top"><h3>U.S. Flights Analysis</h3><span class="fig">T-100, 2025</span></div>
@@ -467,6 +477,19 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted);font-family:var(--f
   if(!reduce){requestAnimationFrame(tick);setInterval(shuffle,2600);}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 })();
+</script>
+<script>
+// Click a presentation thumbnail to play it in place (falls back to opening Loom if JS is off)
+document.querySelectorAll('.loom-embed').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const f=document.createElement('iframe');
+    f.src=a.dataset.embed; f.allow='autoplay; fullscreen'; f.allowFullscreen=true;
+    f.title=a.getAttribute('aria-label');
+    const box=document.createElement('div'); box.className='video-thumb'; box.appendChild(f);
+    a.replaceWith(box);
+  });
+});
 </script>
 </body>
 </html>
