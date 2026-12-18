@@ -56,13 +56,20 @@ h2.big{font-size:clamp(44px,7.2vw,112px);text-transform:uppercase}
 .btn:hover .ar{transform:translateX(4px)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 
-/* loader */
+/* loader: a short intro, three engines wiring up to one network */
 .loader{display:none}
-.intro .loader{display:flex;position:fixed;inset:0;z-index:90;background:var(--v);color:var(--k);flex-direction:column;justify-content:space-between;padding:28px var(--pad);animation:ldfail 0s 4.5s forwards}
-.loader .nm{font:600 16px var(--b)}
-.loader .ct{font:800 clamp(120px,26vw,380px)/.8 var(--d);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.loader .bar{height:2px;background:rgba(14,23,38,.2);position:relative;overflow:hidden}
-.loader .bar b{position:absolute;inset:0;background:var(--k);transform-origin:left;transform:scaleX(0)}
+.intro .loader{display:flex;position:fixed;inset:0;z-index:90;background:#0e1726;color:#eef4fa;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:28px var(--pad);animation:ldfail 0s 4.5s forwards}
+.loader svg{width:min(190px,46vw);height:auto;overflow:visible}
+.loader .ed{stroke:rgba(238,244,250,.35);stroke-width:1.2;stroke-dasharray:80;stroke-dashoffset:80;animation:lddraw .7s .25s cubic-bezier(.6,0,.2,1) forwards}
+.loader .ed.b{animation-delay:.4s}.loader .ed.c{animation-delay:.55s}
+.loader .nd{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:ldpop .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.loader .nd.b{animation-delay:.12s}.loader .nd.c{animation-delay:.24s}.loader .nd.core{animation-delay:.8s}
+.loader .ttl{text-align:center;opacity:0;transform:translateY(10px);animation:ldup .6s .55s cubic-bezier(.2,.7,.2,1) forwards}
+.loader .ttl b{display:block;font:800 clamp(34px,5vw,58px)/.9 var(--d);text-transform:uppercase;letter-spacing:-.01em}
+.loader .ttl span{display:block;margin-top:10px;font-size:14px;color:#a9b9cb}
+@keyframes lddraw{to{stroke-dashoffset:0}}
+@keyframes ldpop{to{transform:scale(1)}}
+@keyframes ldup{to{opacity:1;transform:none}}
 .loader.out{transform:translateY(-100%);transition:transform .9s cubic-bezier(.77,0,.18,1)}
 @keyframes ldfail{to{visibility:hidden;opacity:0}}
 .intro body{overflow:hidden}
@@ -91,10 +98,14 @@ nav.top.hide{transform:translateY(-110%)}
 .hero .say b{font-weight:600;background:linear-gradient(var(--v),var(--v)) 0 92%/100% .28em no-repeat}
 .hero .meta{font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 18px}
 .hero .meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--vb);margin-right:8px;vertical-align:2px}
-.field{position:relative;background:var(--v);overflow:hidden;min-height:420px}
+.field{position:relative;background:linear-gradient(165deg,#eaf5ff 0%,#cfe6fb 100%);overflow:hidden;min-height:420px}
+.field .fhead{position:absolute;left:clamp(20px,3vw,40px);right:clamp(64px,7vw,96px);top:108px;pointer-events:none}
+.field .fhead small{display:block;font:600 13px var(--b);color:#1b6fc9;letter-spacing:.02em}
+.field .fhead h2{font:800 clamp(28px,2.7vw,42px)/.95 var(--d);text-transform:uppercase;margin-top:8px;max-width:17ch}
+.field .fhead p{font-size:14px;color:#4c5b6b;margin-top:8px}
 .field canvas{position:absolute;inset:0;width:100%;height:100%}
 .field .cap{position:absolute;left:clamp(20px,3vw,40px);right:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}
-.field .cap p{font-size:15px;line-height:1.45;max-width:34ch;font-weight:500}
+.field .cap p{font-size:15px;line-height:1.45;max-width:36ch;font-weight:500}
 .field .cap strong{font:800 clamp(54px,6vw,92px)/.85 var(--d);display:block}
 .scrollcue{position:absolute;top:110px;right:clamp(20px,3vw,40px);font:600 13px var(--b);writing-mode:vertical-rl;letter-spacing:.06em;display:flex;align-items:center;gap:12px}
 .scrollcue::after{content:"";width:1.5px;height:56px;background:var(--k);transform-origin:top;animation:cue 2s ease-in-out infinite}
@@ -102,8 +113,9 @@ nav.top.hide{transform:translateY(-110%)}
 @media(max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0}
   .hero .txt{padding-top:110px}
-  .field{min-height:0;height:min(132vw,680px)}
+  .field{min-height:0;height:min(168vw,760px)}
   .field .cap{flex-direction:column;align-items:flex-start;gap:10px}
+  .field .fhead{top:24px;right:20px}
   .field .cap strong{font-size:56px}
   .field .cap div{display:flex;align-items:baseline;gap:12px}
   .scrollcue{display:none}
@@ -185,7 +197,7 @@ nav.top.hide{transform:translateY(-110%)}
 .js:not(.rm) .card[data-r]{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),translate .45s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .45s;transition-delay:var(--dl,0s),var(--dl,0s),0s,0s,0s}
 .card.wide{grid-column:span 12;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:center}
 .card.third{grid-column:span 4}
-.shot{position:relative;display:block;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#eaf1f8;aspect-ratio:16/10;isolation:isolate}
+.shot{position:relative;display:block;border-radius:16px;border:1px solid var(--line);overflow:hidden;background:#eaf1f8;aspect-ratio:16/9;isolation:isolate}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s}
 .shot::after{content:"";position:absolute;inset:0;background:var(--v);mix-blend-mode:multiply;opacity:0;transition:opacity .5s}
 .card:hover .shot img{transform:scale(1.06)}
@@ -201,7 +213,10 @@ nav.top.hide{transform:translateY(-110%)}
 .shot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .card .body{padding:20px 12px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card.wide .body{padding:12px 20px 12px 4px}
-.card .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.card.wide.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.card.wide.flip .shot{order:2}
+.card.wide.flip .body{padding:12px 4px 12px 20px}
+.card .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;align-items:baseline}
 .card h3{font-size:clamp(30px,2.6vw,40px);text-transform:uppercase}
 .card.wide h3{font-size:clamp(38px,4vw,62px)}
 .card .fig{font:600 14px var(--b);color:var(--vb);white-space:nowrap}
@@ -213,7 +228,7 @@ nav.top.hide{transform:translateY(-110%)}
 .card .lk{display:flex;gap:22px;margin-top:auto;padding-top:10px;font-weight:600;font-size:15.5px}
 .card .lk a{text-decoration:none;background:linear-gradient(var(--v),var(--v)) 0 100%/0 2px no-repeat;transition:background-size .3s;padding-bottom:2px}
 .card .lk a:hover{background-size:100% 2px}
-@media(max-width:900px){.card,.card.third{grid-column:span 12}.card.wide{grid-template-columns:1fr}.card.wide .body{padding:20px 12px 12px}}
+@media(max-width:900px){.card,.card.third{grid-column:span 12}.card.wide,.card.wide.flip{grid-template-columns:1fr}.card.wide.flip .shot{order:0}.card.wide.flip .body{padding:20px 12px 12px}.card.wide .body{padding:20px 12px 12px}}
 @media(min-width:901px) and (max-width:1100px){.card.third{grid-column:span 6}}
 .more{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15.5px;color:var(--mute)}
 .more a{color:var(--k);font-weight:500}
@@ -305,11 +320,12 @@ nav.top.hide{transform:translateY(-110%)}
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="loader" aria-hidden="true">
-  <div class="nm">Mehreen Ali Gillani</div>
-  <div>
-    <div class="ct">0</div>
-    <div class="bar"><b></b></div>
-  </div>
+  <svg viewBox="0 0 120 100">
+    <line class="ed" x1="16" y1="18" x2="60" y2="56"/><line class="ed b" x1="104" y1="18" x2="60" y2="56"/><line class="ed c" x1="60" y1="94" x2="60" y2="56"/>
+    <circle class="nd" cx="16" cy="18" r="7" fill="#20b8cd"/><circle class="nd b" cx="104" cy="18" r="7" fill="#d97757"/><circle class="nd c" cx="60" cy="94" r="7" fill="#ffffff"/>
+    <circle class="nd core" cx="60" cy="56" r="4.5" fill="#86c3f2"/>
+  </svg>
+  <div class="ttl"><b>Mehreen Ali Gillani</b><span>Data science · how AI search cites the web</span></div>
 </div>
 
 <div class="prog" aria-hidden="true"></div>
@@ -339,10 +355,15 @@ nav.top.hide{transform:translateY(-110%)}
     <div class="meta fade"><span>MS Data Science, CUNY SPS</span><span>3.95 GPA</span><span>Graduated Dec 2026</span><span>Open to roles from Jan 2027</span></div>
   </div>
   <div class="field">
-    <canvas id="hero-net" role="img" aria-label="The citation network from my research: Perplexity, Claude and OpenAI each link to their own cluster of websites, with only a small shared core in the middle."></canvas>
+    <div class="fhead">
+      <small>From my capstone · who cites what</small>
+      <h2>1,080 websites cited across 1,725 AI answers</h2>
+      <p>One dot is one website, grouped by which engines cited it.</p>
+    </div>
+    <canvas id="hero-dots" role="img" aria-label="Unit chart of the 1,080 websites cited in my capstone: 336 cited only by Perplexity, 278 only by Claude, 313 only by OpenAI, 127 by two engines and 26 by all three."></canvas>
     <div class="scrollcue" aria-hidden="true">Scroll</div>
     <div class="cap">
-      <p>Who cites what: 1,080 websites cited across 1,725 AI answers. Each engine searches its own corner of the web.</p>
+      <p>Each engine searches its own corner of the web. Only 26 websites were cited by all three.</p>
       <div><strong>86%</strong><p>cited by only one engine</p></div>
     </div>
   </div>
@@ -472,6 +493,24 @@ nav.top.hide{transform:translateY(-110%)}
         </div>
       </article>
 
+      <article class="card wide flip" data-r>
+        <a class="shot" href="https://ai-search-citations.streamlit.app" target="_blank" rel="noopener" aria-label="Open the AI search citation networks Streamlit app">
+          <img src="ai-search-citations.webp" alt="Streamlit app: Perplexity, Claude and OpenAI cite almost entirely different websites" loading="lazy">
+          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#0e1726" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <div class="body">
+          <div class="top"><span class="fig">Web analytics · DATA 620 · 6,402 citations</span></div>
+          <h3>Where AI search gets its answers</h3>
+          <p>Asked Perplexity, Claude and OpenAI the same 115 questions five times each, then mapped who cites what with network analysis and compared how they write with text processing.</p>
+          <ul>
+            <li>Built a citation network of 1,080 websites: 86% are cited by only one engine, and just 26 by all three</li>
+            <li>Profiled 1,725 answers by topic and writing style, and how closely each answer follows its sources</li>
+          </ul>
+          <ul class="chips"><li>Python</li><li>NetworkX</li><li>NLP</li><li>Streamlit</li></ul>
+          <div class="lk"><a href="https://ai-search-citations.streamlit.app" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/mehreengillani/data620-FinalProject" target="_blank" rel="noopener">GitHub →</a></div>
+        </div>
+      </article>
+
       <article class="card" data-r>
         <a class="shot" href="https://airbnb602.streamlit.app" target="_blank" rel="noopener" aria-label="Open the Airbnb Price Lab Streamlit app">
           <img src="airbnb-price-lab.webp" alt="Airbnb Price Lab dashboard in Streamlit" loading="lazy">
@@ -537,7 +576,7 @@ nav.top.hide{transform:translateY(-110%)}
         </div>
       </article>
 
-      <article class="card" data-r>
+      <article class="card wide" data-r>
         <a class="shot play loom" href="https://www.loom.com/share/3355f3c5f5e843b8914a754a98413cbc" data-embed="https://www.loom.com/embed/3355f3c5f5e843b8914a754a98413cbc?autoplay=1" target="_blank" rel="noopener" aria-label="Play the U.S. Flights Analysis presentation">
           <img src="flights-presentation.webp" alt="Flights Data Analysis presentation title slide" loading="lazy">
           <span class="go"><svg viewBox="0 0 24 24" fill="#0e1726"><path d="M8 5v14l11-7z"/></svg></span>
@@ -547,19 +586,6 @@ nav.top.hide{transform:translateY(-110%)}
           <p>Carrier performance, routes and operational trends from the T-100 Domestic Market data, January to July 2025.</p>
           <ul class="chips"><li>R</li><li>Statistics</li><li>Visualization</li></ul>
           <div class="lk"><a href="https://www.loom.com/share/3355f3c5f5e843b8914a754a98413cbc" target="_blank" rel="noopener">Presentation →</a><a href="https://github.com/mehreengillani/Final_project_Data606" target="_blank" rel="noopener">GitHub →</a></div>
-        </div>
-      </article>
-
-      <article class="card" data-r style="--dl:.08s">
-        <a class="shot" href="https://ai-search-citations.streamlit.app" target="_blank" rel="noopener" aria-label="Open the AI search citation networks Streamlit app" style="background:var(--night)">
-          <canvas id="mini-net" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"></canvas>
-          <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#0e1726" stroke-width="2.4"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
-        </a>
-        <div class="body">
-          <div class="top"><h3>Where AI search gets its answers</h3><span class="fig">DATA 620</span></div>
-          <p>A companion to the capstone: network analysis of 6,402 citations and text processing of 1,725 answers, with a live "one question, three engines" explorer.</p>
-          <ul class="chips"><li>Python</li><li>NetworkX</li><li>NLP</li><li>Streamlit</li></ul>
-          <div class="lk"><a href="https://ai-search-citations.streamlit.app" target="_blank" rel="noopener">Live app →</a><a href="https://github.com/mehreengillani/data620-FinalProject" target="_blank" rel="noopener">GitHub →</a></div>
         </div>
       </article>
     </div>
@@ -659,9 +685,7 @@ nav.top.hide{transform:translateY(-110%)}
 const d=document.documentElement,ld=document.querySelector('.loader');
 function ready(){d.classList.add('ready')}
 if(d.classList.contains('intro')&&ld){
-  const ct=ld.querySelector('.ct'),bar=ld.querySelector('.bar b'),t0=performance.now(),dur=1100;
-  (function f(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);ct.textContent=Math.round(e*100);bar.style.transform='scaleX('+e+')';
-    if(p<1)requestAnimationFrame(f);else{ld.classList.add('out');try{sessionStorage.setItem('mag-seen','1')}catch(e){}setTimeout(ready,250);setTimeout(()=>{d.classList.remove('intro');ld.remove()},950)}})(t0);
+  setTimeout(()=>{ld.classList.add('out');try{sessionStorage.setItem('mag-seen','1')}catch(e){}setTimeout(ready,250);setTimeout(()=>{d.classList.remove('intro');ld.remove()},950)},1500);
 }else{requestAnimationFrame(()=>setTimeout(ready,60))}}
 </script>
 <script>
@@ -774,10 +798,73 @@ function Net(cv,o){
   return {set(k,v){o[k]=v;frame(performance.now())},draw(){frame(performance.now())},get o(){return o}};
 }
 
-const heroNet=Net($('#hero-net'),{cx:.5,cy:.42,R:.27,cyM:.3,RM:.27,scale:1.15,seed:11,rate:.7,hubR:12,fs:15,
-  pal:{edge:'rgba(14,23,38,.16)',faint:'rgba(14,23,38,.08)',pulse:'#0e1726',shared:'#0e1726',ring:'#fff',site:['#fff','#fff','#fff'],hub:['#0e1726','#0e1726','#0e1726'],label:'#0e1726',pill:'#0e1726',pillText:'#ffffff'}});
-Net($('#mini-net'),{cx:.5,cy:.47,R:.3,scale:.8,seed:5,rate:.4,hubR:8,fs:12,
-  pal:{edge:'rgba(238,244,250,.12)',faint:'rgba(238,244,250,.05)',pulse:'#86c3f2',shared:'#eef4fa',ring:'#86c3f2',site:['#20b8cd','#d97757','#ffffff'],hub:['#20b8cd','#d97757','#ffffff'],label:'#c5d2e0'}});
+/* hero: unit chart, one dot per website, sorted by which engines cited it (real counts) */
+(function(){
+  const cv=$('#hero-dots');if(!cv)return;const ctx=cv.getContext('2d');
+  const G=[{n:336,c:'#139bb0',l:['Only','Perplexity']},{n:278,c:'#d97757',l:['Only','Claude']},{n:313,c:'#0e1726',l:['Only','OpenAI']},
+           {n:127,c:'#2f7fd1',l:['Two','engines']},{n:26,c:'#ffffff',ring:'#0e1726',l:['All','three']}];
+  const TOT=1080,r=rng(21),dots=[];
+  G.forEach((g,gi)=>{for(let k=0;k<g.n;k++)dots.push({g:gi,k,sx:r(),sy:r(),ph:r()*6.28,tw:0})});
+  let w=0,h=0,L=null,t0=0,on=false,raf=0,hov=-1;
+  function layout(){
+    const dpr=Math.min(2,devicePixelRatio||1),rc=cv.getBoundingClientRect();
+    w=rc.width;h=rc.height;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const sm=w<600,pad=sm?20:Math.max(28,w*.06),capH=(cv.parentNode.querySelector('.cap')||{offsetHeight:110}).offsetHeight,fs0=Math.max(10.5,Math.min(14,(w-2*pad)/27)),top=sm?h*.3:Math.max(300,h*.4),base=h-capH-fs0*5-(sm?40:52),
+      cw=w-pad*2,g=cw*(sm?.045:.06),colW=(cw-4*g)/5,avail=base-top-(sm?62:78);
+    let per=8;for(;per<30;per++){if(Math.ceil(336/per)*(colW/per)<=avail)break}
+    const sp=colW/per;
+    L={pad,top,base,colW,g,sp,per,rad:Math.max(1.1,sp*.36),fs:Math.max(10.5,Math.min(14,colW/5.4)),sm};
+    L.cols=G.map((gg,i)=>({x:pad+i*(colW+g),h:Math.ceil(gg.n/per)*sp}));
+    dots.forEach(d=>{const c=L.cols[d.g],row=Math.floor(d.k/per),col=d.k%per;
+      d.tx=c.x+col*sp+sp/2;d.ty=base-row*sp-sp/2;d.fx=d.sx*w;d.fy=top*.55+d.sy*(base-top*.55)});
+  }
+  const ease=x=>1-Math.pow(1-x,3);
+  function frame(now){
+    if(!L)layout();
+    if(!t0&&document.documentElement.classList.contains('ready'))t0=now+700;
+    ctx.clearRect(0,0,w,h);
+    const el=rm?1e9:(t0?now-t0:-1);
+    /* dots: scattered cloud, then each settles into its column */
+    dots.forEach(d=>{
+      const del=d.g*110+Math.floor(d.k/L.per)*22,p=el<0?0:Math.max(0,Math.min(1,(el-del)/950)),e=ease(p),dr=(1-e)*6;
+      const x=d.fx+(d.tx-d.fx)*e+Math.sin(now*.0011+d.ph)*dr,y=d.fy+(d.ty-d.fy)*e+Math.cos(now*.0009+d.ph)*dr;
+      if(!rm&&p===1&&Math.random()<.0006)d.tw=1;
+      const gr=G[d.g],dim=hov>=0&&hov!==d.g&&p===1;
+      ctx.globalAlpha=dim?.25:(p===0?.55:1);
+      const rr=L.rad*(1+d.tw*.45);d.tw*=.93;
+      ctx.fillStyle=gr.c;ctx.beginPath();ctx.arc(x,y,rr,0,6.29);ctx.fill();
+      if(gr.ring){ctx.strokeStyle=gr.ring;ctx.lineWidth=1;ctx.stroke()}
+    });
+    ctx.globalAlpha=1;
+    /* labels, counts and the bracket fade in once the columns land */
+    const lp=rm?1:Math.max(0,Math.min(1,(el-900)/700));
+    if(lp>0){
+      ctx.globalAlpha=lp;const fs=L.fs;
+      ctx.strokeStyle='rgba(14,23,38,.35)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L.pad,L.base+4);ctx.lineTo(w-L.pad,L.base+4);ctx.stroke();
+      L.cols.forEach((c,i)=>{const cx=c.x+L.colW/2,cnt=Math.round(G[i].n*ease(lp));
+        ctx.globalAlpha=lp*(hov>=0&&hov!==i?.35:1);
+        ctx.fillStyle='#0e1726';ctx.textAlign='center';
+        ctx.font='800 '+Math.round(fs*2)+'px "Sofia Sans Condensed",sans-serif';ctx.fillText(cnt.toLocaleString(),cx,L.base-c.h-fs*.7);
+        ctx.font='600 '+fs+'px "Instrument Sans",sans-serif';ctx.fillText(G[i].l[0],cx,L.base+fs*1.75);ctx.fillText(G[i].l[1],cx,L.base+fs*3.05);
+        ctx.font='500 '+(fs-1)+'px "Instrument Sans",sans-serif';ctx.fillStyle='#4c5b6b';ctx.fillText(Math.round(G[i].n/TOT*100)+'%',cx,L.base+fs*4.4)});
+      /* bracket over the three single-engine columns */
+      ctx.globalAlpha=lp;const y0=L.base-L.cols[0].h-fs*3.6,x0=L.cols[0].x,x1=L.cols[2].x+L.colW;
+      ctx.strokeStyle='#0e1726';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x0,y0+7);ctx.lineTo(x0,y0);ctx.lineTo(x1,y0);ctx.lineTo(x1,y0+7);ctx.stroke();
+      ctx.fillStyle='#0e1726';ctx.font='600 '+fs+'px "Instrument Sans",sans-serif';ctx.textAlign='center';
+      const lbl='Cited by just one engine: 927 sites',tw=ctx.measureText(lbl).width+18,mx=(x0+x1)/2;
+      ctx.fillStyle='#eaf5ff';ctx.fillRect(mx-tw/2,y0-fs,tw,fs*2);ctx.fillStyle='#0e1726';ctx.fillText(lbl,mx,y0+fs*.36);
+      ctx.globalAlpha=1;
+    }
+    if(on&&!rm)raf=requestAnimationFrame(frame);
+  }
+  cv.addEventListener('pointermove',e=>{if(!L)return;const rc=cv.getBoundingClientRect(),x=e.clientX-rc.left;
+    hov=L.cols.findIndex(c=>x>=c.x-L.g/2&&x<=c.x+L.colW+L.g/2);if(rm)frame(performance.now())});
+  cv.addEventListener('pointerleave',()=>{hov=-1;if(rm)frame(performance.now())});
+  new IntersectionObserver(es=>{on=es[0].isIntersecting&&!document.hidden;cancelAnimationFrame(raf);if(on)raf=requestAnimationFrame(frame)}).observe(cv);
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);on=!document.hidden&&cv.getBoundingClientRect().bottom>0;if(on)raf=requestAnimationFrame(frame)});
+  new ResizeObserver(()=>{layout();frame(performance.now())}).observe(cv);
+  if(document.fonts)document.fonts.ready.then(()=>frame(performance.now()));
+})();
 
 /* story stage: network for findings 1–2, ranked page list for 3–4 */
 const sc=$('#story-net');
@@ -829,7 +916,7 @@ $('#stage-sub').textContent=titles[0][1];
 const stepObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.step').forEach(s=>s.classList.toggle('on',s===e.target));setMode(+e.target.dataset.step)}}),{rootMargin:'-45% 0px -45% 0px'});
 $$('.step').forEach(s=>stepObs.observe(s));
 
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{heroNet.draw();storyNet.draw()});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{storyNet.draw()});
 }
 </script>
 </body>
