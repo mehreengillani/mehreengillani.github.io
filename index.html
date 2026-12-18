@@ -360,7 +360,7 @@ nav.top.hide{transform:translateY(-110%)}
       <h2>1,080 websites cited across 1,725 AI answers</h2>
       <p>One dot is one website, grouped by which engines cited it.</p>
     </div>
-    <canvas id="hero-dots" role="img" aria-label="Unit chart of the 1,080 websites cited in my capstone: 336 cited only by Perplexity, 278 only by Claude, 313 only by OpenAI, 127 by two engines and 26 by all three."></canvas>
+    <canvas id="hero-dots" role="img" aria-label="Unit chart of the 1,080 websites cited in my capstone: 336 cited only by Perplexity, 278 only by Claude, 313 only by OpenAI; 49 by Perplexity and Claude, 64 by Perplexity and OpenAI, 14 by Claude and OpenAI; and 26 by all three."></canvas>
     <div class="scrollcue" aria-hidden="true">Scroll</div>
     <div class="cap">
       <p>Each engine searches its own corner of the web. Only 26 websites were cited by all three.</p>
@@ -802,18 +802,18 @@ function Net(cv,o){
 (function(){
   const cv=$('#hero-dots');if(!cv)return;const ctx=cv.getContext('2d');
   const G=[{n:336,c:'#139bb0',l:['Only','Perplexity']},{n:278,c:'#d97757',l:['Only','Claude']},{n:313,c:'#0e1726',l:['Only','OpenAI']},
-           {n:127,c:'#2f7fd1',l:['Two','engines']},{n:26,c:'#ffffff',ring:'#0e1726',l:['All','three']}];
+           {n:49,c:'#139bb0',c2:'#d97757',l:['Perplexity','+ Claude']},{n:64,c:'#139bb0',c2:'#0e1726',l:['Perplexity','+ OpenAI']},{n:14,c:'#d97757',c2:'#0e1726',l:['Claude','+ OpenAI']},{n:26,c:'#ffffff',ring:'#0e1726',l:['All','three']}];
   const TOT=1080,r=rng(21),dots=[];
   G.forEach((g,gi)=>{for(let k=0;k<g.n;k++)dots.push({g:gi,k,sx:r(),sy:r(),ph:r()*6.28,tw:0})});
   let w=0,h=0,L=null,t0=0,on=false,raf=0,hov=-1;
   function layout(){
     const dpr=Math.min(2,devicePixelRatio||1),rc=cv.getBoundingClientRect();
     w=rc.width;h=rc.height;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    const sm=w<600,pad=sm?20:Math.max(28,w*.06),capH=(cv.parentNode.querySelector('.cap')||{offsetHeight:110}).offsetHeight,fs0=Math.max(10.5,Math.min(14,(w-2*pad)/27)),top=sm?h*.3:Math.max(300,h*.4),base=h-capH-fs0*5-(sm?40:52),
-      cw=w-pad*2,g=cw*(sm?.045:.06),colW=(cw-4*g)/5,avail=base-top-(sm?62:78);
+    const sm=w<600,pad=sm?20:Math.max(28,w*.06),capH=(cv.parentNode.querySelector('.cap')||{offsetHeight:110}).offsetHeight,fs0=Math.max(9.5,Math.min(14,(w-2*pad)/36)),top=sm?h*.3:Math.max(300,h*.4),base=h-capH-fs0*5-(sm?40:52),
+      cw=w-pad*2,g=cw*(sm?.03:.04),colW=(cw-(G.length-1)*g)/G.length,avail=base-top-(sm?62:78);
     let per=8;for(;per<30;per++){if(Math.ceil(336/per)*(colW/per)<=avail)break}
     const sp=colW/per;
-    L={pad,top,base,colW,g,sp,per,rad:Math.max(1.1,sp*.36),fs:Math.max(10.5,Math.min(14,colW/5.4)),sm};
+    L={pad,top,base,colW,g,sp,per,rad:Math.max(1.1,sp*.36),fs:Math.max(9.5,Math.min(14,colW/4.8)),sm};
     L.cols=G.map((gg,i)=>({x:pad+i*(colW+g),h:Math.ceil(gg.n/per)*sp}));
     dots.forEach(d=>{const c=L.cols[d.g],row=Math.floor(d.k/per),col=d.k%per;
       d.tx=c.x+col*sp+sp/2;d.ty=base-row*sp-sp/2;d.fx=d.sx*w;d.fy=top*.55+d.sy*(base-top*.55)});
@@ -832,7 +832,8 @@ function Net(cv,o){
       const gr=G[d.g],dim=hov>=0&&hov!==d.g&&p===1;
       ctx.globalAlpha=dim?.25:(p===0?.55:1);
       const rr=L.rad*(1+d.tw*.45);d.tw*=.93;
-      ctx.fillStyle=gr.c;ctx.beginPath();ctx.arc(x,y,rr,0,6.29);ctx.fill();
+      if(gr.c2){ctx.fillStyle=gr.c;ctx.beginPath();ctx.arc(x,y,rr,Math.PI/2,Math.PI*1.5);ctx.fill();ctx.fillStyle=gr.c2;ctx.beginPath();ctx.arc(x,y,rr,-Math.PI/2,Math.PI/2);ctx.fill()}
+      else{ctx.fillStyle=gr.c;ctx.beginPath();ctx.arc(x,y,rr,0,6.29);ctx.fill()}
       if(gr.ring){ctx.strokeStyle=gr.ring;ctx.lineWidth=1;ctx.stroke()}
     });
     ctx.globalAlpha=1;
@@ -847,12 +848,14 @@ function Net(cv,o){
         ctx.font='800 '+Math.round(fs*2)+'px "Sofia Sans Condensed",sans-serif';ctx.fillText(cnt.toLocaleString(),cx,L.base-c.h-fs*.7);
         ctx.font='600 '+fs+'px "Instrument Sans",sans-serif';ctx.fillText(G[i].l[0],cx,L.base+fs*1.75);ctx.fillText(G[i].l[1],cx,L.base+fs*3.05);
         ctx.font='500 '+(fs-1)+'px "Instrument Sans",sans-serif';ctx.fillStyle='#4c5b6b';ctx.fillText(Math.round(G[i].n/TOT*100)+'%',cx,L.base+fs*4.4)});
-      /* bracket over the three single-engine columns */
-      ctx.globalAlpha=lp;const y0=L.base-L.cols[0].h-fs*3.6,x0=L.cols[0].x,x1=L.cols[2].x+L.colW;
-      ctx.strokeStyle='#0e1726';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x0,y0+7);ctx.lineTo(x0,y0);ctx.lineTo(x1,y0);ctx.lineTo(x1,y0+7);ctx.stroke();
-      ctx.fillStyle='#0e1726';ctx.font='600 '+fs+'px "Instrument Sans",sans-serif';ctx.textAlign='center';
-      const lbl='Cited by just one engine: 927 sites',tw=ctx.measureText(lbl).width+18,mx=(x0+x1)/2;
-      ctx.fillStyle='#eaf5ff';ctx.fillRect(mx-tw/2,y0-fs,tw,fs*2);ctx.fillStyle='#0e1726';ctx.fillText(lbl,mx,y0+fs*.36);
+      /* brackets: sites cited by one engine, and by exactly two */
+      ctx.globalAlpha=lp;
+      const brk=(i0,i1,lbl,yTop)=>{const y0=yTop,x0=L.cols[i0].x,x1=L.cols[i1].x+L.colW,mx=(x0+x1)/2;
+        ctx.strokeStyle='#0e1726';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x0,y0+7);ctx.lineTo(x0,y0);ctx.lineTo(x1,y0);ctx.lineTo(x1,y0+7);ctx.stroke();
+        ctx.font='600 '+fs+'px "Instrument Sans",sans-serif';ctx.textAlign='center';const tw=ctx.measureText(lbl).width+16;
+        ctx.fillStyle='#e3f0fc';ctx.fillRect(mx-tw/2,y0-fs,tw,fs*2);ctx.fillStyle='#0e1726';ctx.fillText(lbl,mx,y0+fs*.36)};
+      brk(0,2,L.sm?'One engine: 927':'Cited by just one engine: 927 sites',L.base-L.cols[0].h-fs*3.6);
+      brk(3,5,L.sm?'Two: 127':'Two engines: 127',L.base-L.cols[4].h-fs*3.6);
       ctx.globalAlpha=1;
     }
     if(on&&!rm)raf=requestAnimationFrame(frame);
