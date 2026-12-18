@@ -127,6 +127,9 @@ nav.top.hide{transform:translateY(-110%)}
 .figs div+div{padding-left:20px;border-left:1px solid var(--line)}
 .figs strong{display:block;font:800 clamp(46px,5vw,76px)/.9 var(--d);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .figs span{display:block;margin-top:8px;font-size:15px;color:var(--mute);line-height:1.35}
+.figs span a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;transition:color .25s,text-decoration-color .25s}
+.figs span a i{font-style:normal;color:var(--vb)}
+.figs span a:hover{color:var(--k);text-decoration-color:var(--vb)}
 @media(max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(odd){border-left:0;padding-left:0}.figs div:nth-child(even){padding-left:20px;border-left:1px solid var(--line)}.figs div:nth-child(n+3){border-top:1px solid var(--line)}.figs div:last-child{grid-column:1/-1;border-left:0;padding-left:0}}
 
 /* capstone (night) */
@@ -374,9 +377,9 @@ nav.top.hide{transform:translateY(-110%)}
 <div class="figs" role="list">
   <div role="listitem" data-r><strong data-count="6402">6,402</strong><span>citations analyzed across three AI engines</span></div>
   <div role="listitem" data-r style="--dl:.06s"><strong data-count="1725">1,725</strong><span>AI answers collected and processed</span></div>
-  <div role="listitem" data-r style="--dl:.12s"><strong data-count="6.7" data-dec="1" data-suf="M">6.7M</strong><span>NYC payroll records modeled</span></div>
+  <div role="listitem" data-r style="--dl:.12s"><strong data-count="6.7" data-dec="1" data-suf="M">6.7M</strong><span><a href="https://www.youtube.com/watch?v=_ouaT10W0UA&amp;t=57s" target="_blank" rel="noopener">NYC payroll records modeled <i aria-hidden="true">↗</i></a></span></div>
   <div role="listitem" data-r style="--dl:.18s"><strong data-count="3.95" data-dec="2">3.95</strong><span>GPA, MS Data Science</span></div>
-  <div role="listitem" data-r style="--dl:.24s"><strong>ACM</strong><span>peer-reviewed publication</span></div>
+  <div role="listitem" data-r style="--dl:.24s"><strong>ACM</strong><span><a href="https://doi.org/10.1145/3041021.3054146" target="_blank" rel="noopener">peer-reviewed publication <i aria-hidden="true">↗</i></a></span></div>
 </div>
 
 <section class="band night" id="capstone" style="margin-top:clamp(72px,10vw,140px)">
